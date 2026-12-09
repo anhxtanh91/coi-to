@@ -46,7 +46,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pauseB{position:absolute;right:10px;top:96px;width:46px;height:46px;font-size:16px;border-radius:50%;padding:0;display:none;background:#e9e4d8;font-size:20px}
 .ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;padding:20px;background:rgba(8,18,14,.72);text-align:center;overflow:auto}
 .ov.on{display:flex}
-#intro{z-index:60;background:#000;padding:0;justify-content:center}#ic{width:100%;height:100%;object-fit:contain;display:block}#iSkip{position:absolute;right:12px;bottom:14px;display:none;font-size:14px;padding:8px 14px;opacity:.85}#iTap{position:absolute;left:0;right:0;bottom:22%;color:#ffe9a8;font:700 18px 'Baloo 2',system-ui,sans-serif;text-align:center;animation:ipulse 1.4s infinite}@keyframes ipulse{50%{opacity:.35}}
+#intro{z-index:60;background:#000;padding:0;justify-content:center}#ic{width:100%;height:100%;object-fit:contain;display:block}#iv{width:100%;height:100%;object-fit:contain;display:none;background:#000}#iSkip{position:absolute;right:12px;bottom:14px;display:none;font-size:14px;padding:8px 14px;opacity:.85}#iTap{position:absolute;left:0;right:0;bottom:22%;color:#ffe9a8;font:700 18px 'Baloo 2',system-ui,sans-serif;text-align:center;animation:ipulse 1.4s infinite}@keyframes ipulse{50%{opacity:.35}}
 .card{background:#fff8e6;color:var(--ink);border:4px solid #000;border-radius:22px;box-shadow:0 8px 0 #000;padding:18px 16px;width:min(100%,360px)}
 h1{font-size:52px;line-height:.95;margin:0;color:var(--y);text-shadow:0 4px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000;letter-spacing:.5px}
 h2{font-size:30px;line-height:1.05;margin:0 0 6px}
@@ -129,7 +129,7 @@ h2{font-size:30px;line-height:1.05;margin:0 0 6px}
     <div class="card"><h2 id="winT">Về tới trạm xăng!</h2><div class="stars" id="winS"></div><p id="winP"></p>
       <div class="btns"><button class="btn" id="next" data-t="Màn tiếp ➜">Màn tiếp ➜</button><button class="btn ghost" id="again1" data-t="Chơi lại">Chơi lại</button><button class="btn ghost" id="toMenu2" data-t="Menu">Menu</button></div></div>
   </div>
-  <div class="ov" id="intro"><canvas id="ic" width="720" height="1280"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
+  <div class="ov" id="intro"><video id="iv" playsinline preload="auto" src="intro.mp4"></video><canvas id="ic" width="720" height="1280" style="display:none"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
   <div class="ov" id="lose">
     <div class="card"><h2 data-t="Toang rồi!">Toang rồi!</h2><p id="loseP"></p>
       <div class="btns"><button class="btn red" id="again2" data-t="Chơi lại màn">Chơi lại màn</button><button class="btn ghost" id="toMenu3" data-t="Menu">Menu</button></div></div>
@@ -1568,8 +1568,9 @@ function score(){if(!AC||muted)return;const T0=AC.currentTime+.05,out=AC.createG
  for(let t=15;t<25;t+=.667)kick(T0+t,.18);for(let t=25;t<30;t+=.333)kick(T0+t,.24);for(const t of[13.6,18,23.85,28,30])kick(T0+t,.6);
  const arp=[440,523,659,784,659,523];for(let i=0;i<48;i++){const t=T0+18+i*.25;if(t>T0+30)break;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=arp[i%6]*(i>=24?1.5:1);g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(mst);o.start(t);o.stop(t+.24)}
  const nz3=(dur,f,vol,type,dl)=>{const n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.min(1,i/(n*.6),(n-i)/(n*.15));const so=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type=type;fl.frequency.value=f;g.gain.value=vol;so.buffer=b;so.connect(fl);fl.connect(g);g.connect(mst);so.start(T0+dl)};nz3(4,3000,.25,'highpass',26);nz3(2.5,120,.8,'lowpass',30);nz3(2,200,.6,'lowpass',32)}
-function introStart(){au();const el2=$('intro');el2.classList.add('on');el2.style.cssText='';$('ic').style.display='';INTRO={t0:performance.now(),ev:0};score();$('iTap').style.display='none';$('iSkip').style.display='block';requestAnimationFrame(introLoop)}
-function introEnd(full){if(INTRO&&INTRO.mst&&AC){try{INTRO.mst.gain.setTargetAtTime(0,AC.currentTime,.25);const m=INTRO.mst;setTimeout(()=>{try{m.disconnect()}catch(e){}},2500)}catch(e){}}INTRO=null;const el2=$('intro');el2.style.background='#fff';$('ic').style.display='none';$('iSkip').style.display='none';$('iTap').style.display='none';
+function introStart(){au();const el2=$('intro'),v=$('iv');el2.classList.add('on');el2.style.cssText='';$('ic').style.display='none';$('iTap').style.display='none';$('iSkip').style.display='block';INTRO={video:1};
+ v.style.display='block';v.onended=()=>{if(INTRO)introEnd(1)};v.onerror=()=>{if(INTRO)introEnd()};try{v.currentTime=0}catch(e){}v.muted=!!muted;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(INTRO)introEnd()})})}
+function introEnd(full){if(INTRO&&INTRO.mst&&AC){try{INTRO.mst.gain.setTargetAtTime(0,AC.currentTime,.25);const m=INTRO.mst;setTimeout(()=>{try{m.disconnect()}catch(e){}},2500)}catch(e){}}INTRO=null;const el2=$('intro'),v=$('iv');try{v.pause()}catch(e){}v.style.display='none';el2.style.background='#fff';$('ic').style.display='none';$('iSkip').style.display='none';$('iTap').style.display='none';
  start(0,1,1);G.intro=3;
  el2.style.transition='opacity 1.6s ease-in';requestAnimationFrame(()=>requestAnimationFrame(()=>{el2.style.opacity='0'}));setTimeout(()=>{el2.classList.remove('on');el2.style.cssText=''},1700)}
 $('iSkip').onclick=e=>{e.stopPropagation();introEnd()};$('intro').addEventListener('pointerdown',()=>{if(!INTRO&&$('iTap').style.display!=='none')introStart()});
