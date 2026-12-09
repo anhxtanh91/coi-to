@@ -94,7 +94,6 @@ h2{font-size:30px;line-height:1.05;margin:0 0 6px}
         <div class="veh1"><canvas id="pvMoto" width="88" height="128"></canvas><div><b data-t="Xế cưng của bạn">Xế cưng của bạn</b><span data-t="Chỉ có 1 mạng: đâm là thua, né sát nút được cộng điểm.">Chỉ có 1 mạng: đâm là thua, né sát nút được cộng điểm.</span></div></div>
         <div class="mm">
           <button class="btn mmb" id="mNew">🏁 <span data-t="Chơi mới">Chơi mới</span></button>
-          <button class="btn mmb" id="mCont">▶ <span data-t="Chơi tiếp">Chơi tiếp</span><small id="mContS"></small></button>
           <button class="btn mmb ghost" id="mBike">🛵 <span data-t="Chọn xe">Chọn xe</span></button>
           <button class="btn mmb ghost" id="mSet">⚙ <span data-t="Cài đặt">Cài đặt</span></button>
           <button class="btn mmb ghost" id="mCheat">🔑 <span data-t="Cheat">Cheat</span></button>
@@ -1028,15 +1027,15 @@ $('next').onclick=()=>start(Math.min(G.i+1,LV.length-1));
 $('mute').onclick=()=>{muted=!muted;store.muted=muted;save();$('mute').textContent=muted?'🔇':'🔊'};$('mute').textContent=muted?'🔇':'🔊';
 function mShow(id){for(const v of document.querySelectorAll('.mview'))v.hidden=v.id!==id;$('mHint').style.display=id==='vMain'?'':'none';$('mute').style.display=id==='vExit'?'none':''}
 function applyLang(){for(const el of document.querySelectorAll('[data-t]'))el.textContent=T(el.dataset.t);document.documentElement.lang=store.lang==='en'?'en':'vi';buildMenu();refreshMenu()}
-function refreshMenu(){const c=Math.min(store.last!=null?store.last:store.unlocked-1,store.unlocked-1);$('mContS').textContent=`${T('Chặng')} ${Math.min(store.last||0,LV.length-1)+1}/${LV.length} · ${lvN(LV[Math.min(store.last||0,LV.length-1)])}`;
+function refreshMenu(){const c=Math.min(store.last!=null?store.last:store.unlocked-1,store.unlocked-1);;
  $('sSound').textContent=muted?T('Tắt'):T('Bật');$('sLang').textContent=store.lang==='en'?'English':'Tiếng Việt';
  const ok=store.cheatOk;$('chLock').hidden=!!ok;$('chOn').hidden=!ok;$('cUnlock').textContent=store.unlocked>=LV.length?T('Đã mở'):T('Mở khoá');$('cGod').textContent=CH().god?T('Bật'):T('Tắt');$('cSlow').textContent=CH().slow?T('Bật'):T('Tắt');
  $('bikes').innerHTML=BIKES.map((b,i)=>`<button class="bk${(store.bike||0)===i?' sel':''}" data-b="${i}"><canvas width="88" height="128"></canvas>${T(b.n)}</button>`).join('');
  for(const el of document.querySelectorAll('.bk')){const i=+el.dataset.b,k=el.querySelector('canvas').getContext('2d'),real=ctx;ctx=k;ctx.setTransform(2.6,0,0,2.6,44,62);const b=BIKES[i];drawMoto({w:14,h:30,color:b.color,sh:b.sh,hl:b.hl,cargo:''});ctx=real;el.onclick=()=>{store.bike=i;save();drawPv();refreshMenu()}}}
 function drawPv(){const k=$('pvMoto').getContext('2d');k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,88,128);const real=ctx;ctx=k;ctx.setTransform(2.6,0,0,2.6,44,62);drawPlayer({x:0,y:0,tilt:0,inv:0});ctx=real}
 function initMenu(){let newArm=0;
- $('mNew').onclick=()=>{const has=store.unlocked>1||Object.keys(store.stars).length;if(has&&Date.now()-newArm>3000){newArm=Date.now();$('mNew').querySelector('span').textContent=T('Bấm lần nữa để xoá tiến trình');setTimeout(()=>$('mNew').querySelector('span').textContent=T('Chơi mới'),3000);return}store.unlocked=1;store.stars={};store.last=0;save();buildMenu();introStart()};
- $('mCont').onclick=()=>start(Math.min(store.last||0,LV.length-1),1,1);
+ $('mNew').onclick=()=>{store.unlocked=1;store.stars={};store.last=0;save();buildMenu();introStart()};
+ 
  $('mBike').onclick=()=>{refreshMenu();mShow('vBike')};$('mSet').onclick=()=>{refreshMenu();mShow('vSet')};$('mCheat').onclick=()=>{refreshMenu();$('chMsg').textContent='';$('chCode').value='';mShow('vCheat')};
  $('mExit').onclick=()=>{mShow('vExit');try{window.close()}catch(e){}};$('exBack').onclick=()=>mShow('vMain');
  for(const b of document.querySelectorAll('.mback'))b.onclick=()=>{refreshMenu();mShow('vMain')};
