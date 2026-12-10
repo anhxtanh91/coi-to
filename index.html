@@ -128,7 +128,7 @@ h2{font-size:30px;line-height:1.05;margin:0 0 6px}
     <div class="card"><h2 id="winT">Về tới trạm xăng!</h2><div class="stars" id="winS"></div><p id="winP"></p>
       <div class="btns"><button class="btn" id="next" data-t="Màn tiếp ➜">Màn tiếp ➜</button><button class="btn ghost" id="again1" data-t="Chơi lại">Chơi lại</button><button class="btn ghost" id="toMenu2" data-t="Menu">Menu</button></div></div>
   </div>
-  <div class="ov" id="intro"><video id="iv" playsinline preload="auto" src="intro.mp4"></video><div id="iWh" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div><canvas id="ic" width="720" height="1280" style="display:none"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio><div class="ov" id="intro"><video id="iv" playsinline preload="auto" src="intro.mp4"></video><div id="iWh" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div><canvas id="ic" width="720" height="1280" style="display:none"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
   <div class="ov" id="lose">
     <div class="card"><h2 data-t="Toang rồi!">Toang rồi!</h2><p id="loseP"></p>
       <div class="btns"><button class="btn red" id="again2" data-t="Chơi lại">Chơi lại</button><button class="btn ghost" id="toMenu3" data-t="Menu">Menu</button></div></div>
@@ -833,7 +833,7 @@ function winSnd(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.12,i*
 
 /* ---------- game state ---------- */
 let G=null,state='menu',last=0,shake=0;
-function start(i,jr,mv){au();cur=LV[i];BW=cur.bw||30;store.last=i;save();const th=THEMES[cur.theme];
+function start(i,jr,mv){au();try{const a=$('bgm');if(!muted&&a.paused){a.volume=0;a.play().catch(()=>{})}}catch(e){}cur=LV[i];BW=cur.bw||30;store.last=i;save();const th=THEMES[cur.theme];
  G={i,dist:0,S:cur.s0,ents:[],scen:[],next:200,layerNext:th.layers.map(()=>0),fx:[],texts:[],score:0,lives:1,maxLives:1,
   p:{x:cur.px||cur.lanes[cur.lanes.length-1].x,y:H-215,w:12,h:28,vx:0,inv:0,tilt:0},station:null,finish:0,stopT:0,intro:2.2,hornCd:0,hits:0,near:0,slow:0,journey:jr?1:0,legBase:0,nx:null,pv:null};
  if(jr){G.jStats={horn:0,fuel:0,stops:0,rains:0,time:0};G.wx={a:0,tgt:0,t:R(30,50)};G.pudNext=0;G.kmNext=1200;G.ambT=3;G.todMsg=0}
@@ -1335,7 +1335,8 @@ let mt=0;function menuBg(){cur=cur||LV[0];mt+=3;drawRoad(mt);ctx.fillStyle='rgba
 let QMAX=1.5,ft=0,fn=0;cv.style.filter='saturate(.78) sepia(.12) contrast(.96) brightness(1.02)';
 function resize(){const r=$('wrap').getBoundingClientRect();DPR=Math.min(QMAX,devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);H=W*r.height/r.width;if(G){const oy=G.p.y;G.p.y=H-215;if(G.station){const off=G.station.y-oy;G.dist=G.p.y+off-G.station.Y;G.station.y=G.station.Y+G.dist}else if(G.st0&&G.depart){const off=G.st0.y-oy;G.dist=G.p.y+off-G.st0.Y;G.st0.y=G.st0.Y+G.dist}if(RG)repaintAll()}}
 addEventListener('resize',resize);resize();
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state==='play'&&dt>0){ft+=dt;fn++;if(fn>=90){if(ft/fn>1/40){if(cv.style.filter!=='none'){cv.style.filter='none'}else if(QMAX>1){QMAX=Math.max(1,QMAX-.25);resize()}}ft=0;fn=0}}if(state==='play')update(dt);else if(state==='over'||state==='won'){if(G){for(const f of G.fx){f.life-=dt}}}
+function bgmSync(){const a=$('bgm');if(!a)return;const want=!muted&&!INTRO&&G&&state==='play';const tv=want?.4:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*.08));if(want&&a.paused){a.play().catch(()=>{})}else if(!want&&!a.paused&&a.volume<.02)a.pause()}
+function loop(t){try{bgmSync()}catch(e){}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state==='play'&&dt>0){ft+=dt;fn++;if(fn>=90){if(ft/fn>1/40){if(cv.style.filter!=='none'){cv.style.filter='none'}else if(QMAX>1){QMAX=Math.max(1,QMAX-.25);resize()}}ft=0;fn=0}}if(state==='play')update(dt);else if(state==='over'||state==='won'){if(G){for(const f of G.fx){f.life-=dt}}}
  try{render()}catch(err){console.error(err)}requestAnimationFrame(loop)}
 BS=Math.min(1.5,devicePixelRatio||1);buildTextures();buildMenu();
 let PSPR=bakeEnt({t0:'player',d:1,w:14,h:30},()=>drawPlayer({x:0,y:0,tilt:0}));
@@ -1625,7 +1626,7 @@ function score(){if(!AC||muted)return;const T0=AC.currentTime+.05,out=AC.createG
  for(let t=15;t<25;t+=.667)kick(T0+t,.18);for(let t=25;t<30;t+=.333)kick(T0+t,.24);for(const t of[13.6,18,23.85,28,30])kick(T0+t,.6);
  const arp=[440,523,659,784,659,523];for(let i=0;i<48;i++){const t=T0+18+i*.25;if(t>T0+30)break;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=arp[i%6]*(i>=24?1.5:1);g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(mst);o.start(t);o.stop(t+.24)}
  const nz3=(dur,f,vol,type,dl)=>{const n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.min(1,i/(n*.6),(n-i)/(n*.15));const so=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type=type;fl.frequency.value=f;g.gain.value=vol;so.buffer=b;so.connect(fl);fl.connect(g);g.connect(mst);so.start(T0+dl)};nz3(4,3000,.25,'highpass',26);nz3(2.5,120,.8,'lowpass',30);nz3(2,200,.6,'lowpass',32)}
-function introStart(){au();const el2=$('intro'),v=$('iv');el2.classList.add('on');el2.style.cssText='';$('ic').style.display='none';$('iTap').style.display='none';$('iSkip').style.display='block';INTRO={video:1};
+function introStart(){au();try{const b=$('bgm');b.volume=0;const pp=b.play();if(pp&&pp.then)pp.then(()=>{if(INTRO)b.pause()}).catch(()=>{})}catch(e){}const el2=$('intro'),v=$('iv');el2.classList.add('on');el2.style.cssText='';$('ic').style.display='none';$('iTap').style.display='none';$('iSkip').style.display='block';INTRO={video:1};
  v.style.display='block';v.onended=()=>{if(INTRO)introEnd(1)};v.onerror=()=>{if(INTRO)introEnd()};try{v.currentTime=0}catch(e){}v.muted=!!muted;v.volume=1;$('iWh').style.opacity=0;const wl=()=>{if(!INTRO)return;const d=v.duration||10,r=d-v.currentTime,W=2.4;if(r<W){const k=1-r/W;$('iWh').style.opacity=(k*k*(3-2*k)).toFixed(3);v.volume=Math.max(0,Math.min(1,r/W))}requestAnimationFrame(wl)};requestAnimationFrame(wl);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(INTRO)introEnd()})})}
 function introEnd(full){if(INTRO&&INTRO.mst&&AC){try{INTRO.mst.gain.setTargetAtTime(0,AC.currentTime,.25);const m=INTRO.mst;setTimeout(()=>{try{m.disconnect()}catch(e){}},2500)}catch(e){}}INTRO=null;const el2=$('intro'),v=$('iv');try{v.pause()}catch(e){}v.style.display='none';$('iWh').style.opacity=0;el2.style.background='#fff';$('ic').style.display='none';$('iSkip').style.display='none';$('iTap').style.display='none';
  start(0,1,1);G.intro=3;
