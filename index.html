@@ -46,6 +46,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pauseB{position:absolute;right:10px;top:96px;width:46px;height:46px;font-size:16px;border-radius:50%;padding:0;display:none;background:#e9e4d8;font-size:20px}
 .ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;padding:20px;background:rgba(8,18,14,.72);text-align:center;overflow:auto}
 .ov.on{display:flex}
+#outro{z-index:58;background:#000;padding:0;justify-content:center;overflow:hidden}#ov2{width:100%;height:100%;object-fit:contain;transition:opacity 1.5s,filter 1.5s}#cred{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s}#credIn{position:absolute;left:0;right:0;top:100%;text-align:center;color:#fff;font-family:'Baloo 2',system-ui;text-shadow:0 2px 6px #000;padding:0 18px}#credIn h3{font-size:13px;letter-spacing:2px;color:#ffd23f;margin:22px 0 2px;font-weight:700;text-transform:uppercase}#credIn p{font-size:17px;margin:0;font-weight:700;line-height:1.35}#credIn .big{font-size:46px;color:#ffd23f;font-weight:900;line-height:1;margin-bottom:4px}#oSkip{position:absolute;right:12px;bottom:14px;font-size:14px;padding:8px 14px;opacity:.85;z-index:2}
 #intro{z-index:60;background:#000;padding:0;justify-content:center}#ic{width:100%;height:100%;object-fit:contain;display:block}#iv{width:100%;height:100%;object-fit:contain;display:none;background:#000}#iSkip{position:absolute;right:12px;bottom:14px;display:none;font-size:14px;padding:8px 14px;opacity:.85}#iTap{position:absolute;left:0;right:0;bottom:22%;color:#ffe9a8;font:700 18px 'Baloo 2',system-ui,sans-serif;text-align:center;animation:ipulse 1.4s infinite}@keyframes ipulse{50%{opacity:.35}}
 .card{background:#fff8e6;color:var(--ink);border:4px solid #000;border-radius:22px;box-shadow:0 8px 0 #000;padding:18px 16px;width:min(100%,360px)}
 h1{font-size:52px;line-height:.95;margin:0;color:var(--y);text-shadow:0 4px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000;letter-spacing:.5px}
@@ -128,7 +129,7 @@ h2{font-size:30px;line-height:1.05;margin:0 0 6px}
     <div class="card"><h2 id="winT">Về tới trạm xăng!</h2><div class="stars" id="winS"></div><p id="winP"></p>
       <div class="btns"><button class="btn" id="next" data-t="Màn tiếp ➜">Màn tiếp ➜</button><button class="btn ghost" id="again1" data-t="Chơi lại">Chơi lại</button><button class="btn ghost" id="toMenu2" data-t="Menu">Menu</button></div></div>
   </div>
-  <audio id="bgm" src="music.mp3" loop preload="auto"></audio><div class="ov" id="intro"><video id="iv" playsinline preload="auto" src="intro.mp4"></video><div id="iWh" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div><canvas id="ic" width="720" height="1280" style="display:none"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
+  <div class="ov" id="outro"><video id="ov2" playsinline preload="auto" src="outro.mp4"></video><div id="cred"><div id="credIn"></div></div><button class="btn ghost" id="oSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div><audio id="bgm" src="music.mp3" loop preload="auto"></audio><div class="ov" id="intro"><video id="iv" playsinline preload="auto" src="intro.mp4"></video><div id="iWh" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div><canvas id="ic" width="720" height="1280" style="display:none"></canvas><div id="iTap" data-t="Chạm để bắt đầu">Chạm để bắt đầu</div><button class="btn ghost" id="iSkip" data-t="Bỏ qua ⏭">Bỏ qua ⏭</button></div>
   <div class="ov" id="lose">
     <div class="card"><h2 data-t="Toang rồi!">Toang rồi!</h2><p id="loseP"></p>
       <div class="btns"><button class="btn red" id="again2" data-t="Chơi lại">Chơi lại</button><button class="btn ghost" id="toMenu3" data-t="Menu">Menu</button></div></div>
@@ -969,7 +970,23 @@ function jWin(){state='won';const S8=G.jStats;S8.fuel+=R(2.6,4.4);S8.stops++;con
  const rows=en?[['🛣 Distance',(G.dist/10000).toFixed(1)+' km'],['📯 Horn presses',S8.horn],['⛽ Fuel added',S8.fuel.toFixed(1)+' L ('+S8.stops+' stops)'],['🌧 Rain showers',S8.rains],['😮 Close dodges',G.near],['⏱ Time',m+':'+String(sc).padStart(2,'0')],['🏁 Score',Math.floor(G.score)+' (+'+bonus+')'],['🏆 Best',store.jBest]]
   :[['🛣 Quãng đường',(G.dist/10000).toFixed(1)+' km'],['📯 Bấm còi',S8.horn+' lần'],['⛽ Đã đổ xăng',S8.fuel.toFixed(1)+' lít ('+S8.stops+' lần)'],['🌧 Gặp mưa',S8.rains+' trận'],['😮 Né sát nút',G.near+' lần'],['⏱ Thời gian',m+':'+String(sc).padStart(2,'0')],['🏁 Tổng điểm',Math.floor(G.score)+' (+'+bonus+')'],['🏆 Kỷ lục',store.jBest]];
  $('winP').innerHTML='<span style="display:block;margin-bottom:6px">'+(en?'Hanoi to Saigon in one ride!':'Từ Hà Nội vào Sài Gòn một mạch!')+'</span>'+rows.map(r=>`<span style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,.1);padding:3px 2px"><span>${r[0]}</span><b>${r[1]}</b></span>`).join('');
- $('next').style.display='none';$('win').classList.add('on')}
+ $('next').style.display='none';outroPlay(()=>$('win').classList.add('on'))}
+let OUTRO=null;
+function outroPlay(done){const o=$('outro'),v=$('ov2'),cr=$('cred'),ci=$('credIn'),en=store.lang==='en',S8=G.jStats||{},m=Math.floor((S8.time||0)/60),sc=Math.floor((S8.time||0)%60);
+ const sec=(h,...ps)=>`<h3>${h}</h3>`+ps.map(x=>`<p>${x}</p>`).join('');
+ ci.innerHTML=`<div class="big">CÒI TO</div><p style="font-size:14px;opacity:.85">${en?'Ride across Vietnam':'Chạy khắp Việt Nam'}</p>`+
+  sec(en?'Your journey':'Hành trình của bạn',`Hà Nội → Sài Gòn · ${(G.dist/10000).toFixed(1)} km`,`${m}:${String(sc).padStart(2,'0')} · ${Math.floor(G.score)} ${en?'pts':'điểm'}`)+
+  sec(en?'The road':'Cung đường',...LV.map((l,i)=>`${i+1}. ${lvN(l)}`))+
+  sec(en?'Idea & direction':'Ý tưởng & chỉ đạo','Anhxtanh')+
+  sec(en?'Code & art':'Lập trình & đồ hoạ','Claude')+
+  sec(en?'Opening & ending films':'Phim mở đầu & kết thúc','Anhxtanh')+
+  sec(en?'Music':'Nhạc nền','“Từ Một Ngã Tư Đường Phố”','Mạnh Hà · Thúy Hà')+
+  sec(en?'Thanks to':'Cảm ơn',en?'every bánh mì stall, buffalo and horn on the road':'mọi gánh hàng rong, chú trâu và tiếng còi trên đường')+
+  `<p style="margin-top:60px;font-size:26px;color:#ffd23f">${en?'Thanks for riding!':'Cảm ơn bạn đã chơi!'}</p><div style="height:50vh"></div>`;
+ OUTRO={done,t:0};o.classList.add('on');o.style.opacity='';v.style.opacity='1';v.style.filter='';cr.style.opacity='0';ci.style.transition='none';ci.style.transform='translateY(0)';
+ let started=false;const roll=()=>{if(!OUTRO||started)return;started=true;OUTRO.cred=1;v.style.opacity='.45';v.style.filter='blur(2px)';cr.style.opacity='1';requestAnimationFrame(()=>{const H=ci.scrollHeight+o.clientHeight;const dur=Math.max(14,H/42);ci.style.transition=`transform ${dur}s linear`;ci.style.transform=`translateY(${-H}px)`;OUTRO.tm=setTimeout(()=>outroEnd(),dur*1000+300)})};
+ v.onended=roll;v.onerror=roll;try{v.currentTime=0}catch(e){}v.muted=!!muted;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(roll)});OUTRO.tm0=setTimeout(roll,11500)}
+function outroEnd(){if(!OUTRO)return;const d=OUTRO.done;clearTimeout(OUTRO.tm);clearTimeout(OUTRO.tm0);OUTRO=null;const o=$('outro'),v=$('ov2');try{v.pause()}catch(e){}o.style.transition='opacity .8s';o.style.opacity='0';setTimeout(()=>{o.classList.remove('on');o.style.cssText=''},850);d&&d()}
 function fuelGauge(){const f=clamp(G.stopT/2,0,1),x0=W/2-74,y0=G.p.y-112;box(x0,y0,148,30,9,'rgba(10,20,16,.86)');ctx.strokeStyle='#000';ctx.lineWidth=2;rr(x0,y0,148,30,9);ctx.stroke();
  ctx.font=F(15);ctx.textAlign='center';ctx.fillText('⛽',x0+16,y0+21);box(x0+30,y0+10,74,10,5,'#37474f');box(x0+30,y0+10,Math.max(10,74*(.18+.82*f)),10,5,f<1?'#ffd23f':'#7cffb2');
  ctx.fillStyle='#fff';ctx.font=F(11);ctx.fillText('+'+(G.fuelL*f).toFixed(1)+' L',x0+125,y0+19)}
@@ -1335,7 +1352,7 @@ let mt=0;function menuBg(){cur=cur||LV[0];mt+=3;drawRoad(mt);ctx.fillStyle='rgba
 let QMAX=1.5,ft=0,fn=0;cv.style.filter='saturate(.78) sepia(.12) contrast(.96) brightness(1.02)';
 function resize(){const r=$('wrap').getBoundingClientRect();DPR=Math.min(QMAX,devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);H=W*r.height/r.width;if(G){const oy=G.p.y;G.p.y=H-215;if(G.station){const off=G.station.y-oy;G.dist=G.p.y+off-G.station.Y;G.station.y=G.station.Y+G.dist}else if(G.st0&&G.depart){const off=G.st0.y-oy;G.dist=G.p.y+off-G.st0.Y;G.st0.y=G.st0.Y+G.dist}if(RG)repaintAll()}}
 addEventListener('resize',resize);resize();
-function bgmSync(){const a=$('bgm');if(!a)return;const want=!muted&&!INTRO&&G&&state==='play';const tv=want?.4:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*(want?.2:.08)));if(want&&a.paused){a.play().catch(()=>{})}else if(!want&&!a.paused&&a.volume<.02)a.pause()}
+function bgmSync(){const a=$('bgm');if(!a)return;const want=!muted&&!INTRO&&G&&(state==='play'||(OUTRO&&OUTRO.cred));const tv=want?.4:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*(want?.2:.08)));if(want&&a.paused){a.play().catch(()=>{})}else if(!want&&!a.paused&&a.volume<.02)a.pause()}
 function loop(t){try{bgmSync()}catch(e){}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state==='play'&&dt>0){ft+=dt;fn++;if(fn>=90){if(ft/fn>1/40){if(cv.style.filter!=='none'){cv.style.filter='none'}else if(QMAX>1){QMAX=Math.max(1,QMAX-.25);resize()}}ft=0;fn=0}}if(state==='play')update(dt);else if(state==='over'||state==='won'){if(G){for(const f of G.fx){f.life-=dt}}}
  try{render()}catch(err){console.error(err)}requestAnimationFrame(loop)}
 BS=Math.min(1.5,devicePixelRatio||1);buildTextures();buildMenu();
@@ -1631,7 +1648,7 @@ function introStart(){au();try{const b=$('bgm');b.volume=0;const pp=b.play();if(
 function introEnd(full){if(INTRO&&INTRO.mst&&AC){try{INTRO.mst.gain.setTargetAtTime(0,AC.currentTime,.25);const m=INTRO.mst;setTimeout(()=>{try{m.disconnect()}catch(e){}},2500)}catch(e){}}INTRO=null;const el2=$('intro'),v=$('iv');try{v.pause()}catch(e){}v.style.display='none';$('iWh').style.opacity=0;el2.style.background='#fff';$('ic').style.display='none';$('iSkip').style.display='none';$('iTap').style.display='none';
  start(0,1,1);G.intro=3;
  el2.style.transition='opacity 2.4s cubic-bezier(.4,0,.2,1)';setTimeout(()=>requestAnimationFrame(()=>{el2.style.opacity='0'}),full?450:60);setTimeout(()=>{el2.classList.remove('on');el2.style.cssText=''},full?3000:2600)}
-$('iSkip').onclick=e=>{e.stopPropagation();introEnd()};$('intro').addEventListener('pointerdown',()=>{if(!INTRO&&$('iTap').style.display!=='none')introStart()});
+$('oSkip').onclick=e=>{e.stopPropagation();outroEnd()};$('iSkip').onclick=e=>{e.stopPropagation();introEnd()};$('intro').addEventListener('pointerdown',()=>{if(!INTRO&&$('iTap').style.display!=='none')introStart()});
 
 
 const tp=new URLSearchParams(location.search).get('t');if(tp!=null){start(+tp,new URLSearchParams(location.search).get('j')?1:0);const fd=new URLSearchParams(location.search).get('d');if(fd){G.dist=+fd*10;G.next=G.dist;G.scen=[];G.res=[];G.layerNext=G.layerNext.map(()=>G.dist);repaintAll()}const sm=+new URLSearchParams(location.search).get('s')||0;G.intro=sm?0:G.intro;for(let k=0;k<sm*60;k++){if(!location.search.includes('ni'))G.p.inv=9;update(1/60);if(state!=='play')break}}
