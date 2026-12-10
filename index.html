@@ -1335,7 +1335,7 @@ let mt=0;function menuBg(){cur=cur||LV[0];mt+=3;drawRoad(mt);ctx.fillStyle='rgba
 let QMAX=1.5,ft=0,fn=0;cv.style.filter='saturate(.78) sepia(.12) contrast(.96) brightness(1.02)';
 function resize(){const r=$('wrap').getBoundingClientRect();DPR=Math.min(QMAX,devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);H=W*r.height/r.width;if(G){const oy=G.p.y;G.p.y=H-215;if(G.station){const off=G.station.y-oy;G.dist=G.p.y+off-G.station.Y;G.station.y=G.station.Y+G.dist}else if(G.st0&&G.depart){const off=G.st0.y-oy;G.dist=G.p.y+off-G.st0.Y;G.st0.y=G.st0.Y+G.dist}if(RG)repaintAll()}}
 addEventListener('resize',resize);resize();
-function bgmSync(){const a=$('bgm');if(!a)return;const want=!muted&&!INTRO&&G&&state==='play';const tv=want?.4:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*.08));if(want&&a.paused){a.play().catch(()=>{})}else if(!want&&!a.paused&&a.volume<.02)a.pause()}
+function bgmSync(){const a=$('bgm');if(!a)return;const want=!muted&&!INTRO&&G&&state==='play';const tv=want?.4:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*(want?.2:.08)));if(want&&a.paused){a.play().catch(()=>{})}else if(!want&&!a.paused&&a.volume<.02)a.pause()}
 function loop(t){try{bgmSync()}catch(e){}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state==='play'&&dt>0){ft+=dt;fn++;if(fn>=90){if(ft/fn>1/40){if(cv.style.filter!=='none'){cv.style.filter='none'}else if(QMAX>1){QMAX=Math.max(1,QMAX-.25);resize()}}ft=0;fn=0}}if(state==='play')update(dt);else if(state==='over'||state==='won'){if(G){for(const f of G.fx){f.life-=dt}}}
  try{render()}catch(err){console.error(err)}requestAnimationFrame(loop)}
 BS=Math.min(1.5,devicePixelRatio||1);buildTextures();buildMenu();
