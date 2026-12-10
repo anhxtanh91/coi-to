@@ -252,7 +252,7 @@ let RL=null;function rider(sh,hl,y=0,arms=true){if(RL){RL.push({sh,hl,y,arms});r
  ell(0,y+1.5,7.2,4.6,sh);ell(1,y+3,5.5,2.4,shade(sh,-.15));
  const g=ctx.createRadialGradient(-1.5,y-2.5,.5,0,y-1,5.2);g.addColorStop(0,shade(hl,.45));g.addColorStop(1,shade(hl,-.18));circ(0,y-1,5,g);
  box(-3.2,y-5.6,6.4,2,1,'rgba(20,20,20,.55)');box(-.7,y-5.6,1.4,9,.5,'rgba(255,255,255,.32)')}
-function drawMoto(e){{const n=e.pl?(PLV[e.color]||'moto_player'):(e.cargo&&e.cargo!=='doi')?'motobox_'+(sprHash(e.color)%2):'moto_'+(sprHash(e.color+e.sh)%6);if(sprDraw(n,{w:14,h:e.cargo&&e.cargo!=='doi'?34:31}))return}
+function drawMoto(e){{const n=e.pl?(PLV[e.color]||'moto_player'):(e.cargo&&e.cargo!=='doi')?'motobox_'+(sprHash(e.color)%2):'moto_'+(sprHash(e.color+e.sh)%6);if(sprDraw(n,{w:14,h:e.cargo&&e.cargo!=='doi'?34:31},1.25))return}
  const c=e.color,cg=e.cargo;ell(5,7,9,17,'rgba(20,20,30,.28)');
  box(-2.6,-16.5,5.2,9,2.6,'#1d1d1d');box(-2.6,7.5,5.2,9,2.6,'#1d1d1d');ctx.fillStyle='#555';ctx.fillRect(-.6,-15,1.2,6);ctx.fillRect(-.6,9,1.2,6);
  gbox(-5.5,-3,11,15,5,c);box(-3.8,-1,7.6,10,3.5,'#2b2b2b');box(-3,0,6,3,1.5,'#3d3d3d');
@@ -267,7 +267,7 @@ function drawMoto(e){{const n=e.pl?(PLV[e.color]||'moto_player'):(e.cargo&&e.car
  box(-2.6,13.2,5.2,2.4,.5,'#f5f5f5');
  if(cg==='doi')rider(e.sh2,e.hl2,6,false);
  rider(e.sh,e.hl,-1);if(e.bp&&!cg){if(RL)RL[RL.length-1].bp=e.bp;else box(-4,2,8,6.5,2.2,e.bp)}}
-function drawBike(e){if(sprDraw('bike_'+(sprHash(e.sh)%3),{w:12,h:34}))return;ell(5,7,13,17,'rgba(20,20,30,.25)');box(-1.5,-16,3,8,1.5,'#1d1d1d');box(-1.5,8,3,8,1.5,'#1d1d1d');box(-1,-10,2,20,1,'#455a64');line(-6,-10,6,-10,'#333',1.5);
+function drawBike(e){if(sprDraw('bike_'+(sprHash(e.sh)%3),{w:12,h:34},1.2))return;ell(5,7,13,17,'rgba(20,20,30,.25)');box(-1.5,-16,3,8,1.5,'#1d1d1d');box(-1.5,8,3,8,1.5,'#1d1d1d');box(-1,-10,2,20,1,'#455a64');line(-6,-10,6,-10,'#333',1.5);
  ell(0,11,14,9,'#d9b24a');ell(-1,9,11,6.5,'#ecc965');ctx.strokeStyle='#b38b2a';ctx.lineWidth=.8;for(let i=-10;i<11;i+=2.5){ctx.beginPath();ctx.moveTo(i,5);ctx.lineTo(i+2,17);ctx.stroke()}
  rider(e.sh,'#e8c873',-4);ctx.strokeStyle='#b8902f';ctx.lineWidth=.6;ctx.beginPath();ctx.arc(0,-5,4,0,7);ctx.stroke()}
 /* ---- illustrated sprites (user's AI art), fall back to procedural drawing until loaded ---- */
@@ -485,7 +485,7 @@ function drawStatic(e){
 function drawPlayer(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.tilt);
  {const b=BIKES[store.bike||0];drawMoto({w:14,h:30,color:b.color,sh:b.sh,hl:b.hl,cargo:'',pl:1})}
  ctx.restore()}
-function drawRacer(e){if(sprDraw('moto_'+(sprHash(e.color+e.sh)%6),{w:14,h:32}))return;ell(5,7,8,18,'rgba(20,20,30,.28)');box(-2.4,-17,4.8,9,2.4,'#1d1d1d');box(-3.2,8,6.4,10,3,'#1d1d1d');
+function drawRacer(e){if(sprDraw('moto_'+(sprHash(e.color+e.sh)%6),{w:14,h:32},1.25))return;ell(5,7,8,18,'rgba(20,20,30,.28)');box(-2.4,-17,4.8,9,2.4,'#1d1d1d');box(-3.2,8,6.4,10,3,'#1d1d1d');
  rr(-4.5,-11,9,22,4);ctx.fillStyle=hgrad(-4.5,9,e.color,.3,.25);ctx.fill();ctx.fillStyle=e.stripe;ctx.fillRect(-1,-11,2,22);box(-2,-14,4,3,1,'#e3f2fd');
  box(4,5,3,9,1.5,'#9e9e9e');box(4.6,13,1.8,2,1,'#424242');if(!RL)line(-7,-10,7,-10,'#222',1.6);
  if(RL){RL.push({sh:e.sh,hl:e.cap,y:-1,arms:true});if(e.two)RL.push({sh:e.sh2,hl:'#1a1a1a',y:7,arms:false});return}
