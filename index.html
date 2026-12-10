@@ -450,7 +450,7 @@ function treeSpr(x,y,kind,v,trunk=true,pit=false){if(!XLIVE)return treeSprS(x,y,
 function palm(x,y,s){if(!XLIVE)return palmS(x,y,s);const h=Math.floor(Math.abs(Math.sin(x*3.3+y*1.7))*3);liveReg('p',['p',s,h].join(),x,y,0,()=>palmS(LCX+h*.41,LCY,s),1)}
 function banana(x,y,s){if(!XLIVE)return bananaS(x,y,s);const h=Math.floor(Math.abs(Math.sin(x*3.3+y*1.7))*3);liveReg('n',['n',s,h].join(),x,y,0,()=>bananaS(LCX+h*.41,LCY,s),1)}
 function bambooClump(x,y,seed){if(!XLIVE)return bambooClumpS(x,y,seed);const h=Math.floor(Math.abs(seed))%5;liveReg('b','b'+h,x,y,0,()=>bambooClumpS(LCX,LCY,h*7919+13))}
-function vegDraw(t){const L=G.lveg;if(!L||!L.length)return;const d=G.dist,gust=Math.sin(t*.45)*.5+Math.sin(t*.17+1)*.5;let k=0;
+function vegDraw(t){const L=G.lveg;if(!L||!L.length)return;if(L._n!==L.length){L.sort((a,b)=>(a.Y+a.pv)-(b.Y+b.pv));L._n=L.length}const d=G.dist,gust=Math.sin(t*.45)*.5+Math.sin(t*.17+1)*.5;let k=0;
  for(const v of L){const sy=v.Y+d;if(sy>H+260){continue}L[k++]=v;if(sy<-120)continue;const w=(Math.sin(t*1.7+v.ph)*.6+Math.sin(t*2.9+v.ph*1.7)*.25+gust*.5)*v.amp;
   ctx.save();ctx.translate(v.x,sy+v.pv);if(v.rot)ctx.rotate(w*.03);else ctx.transform(1,0,w*.045,1,0,0);ctx.drawImage(v.c,-(LCX),-(LCY+v.pv),150,190);ctx.restore()}
  L.length=k;if(G.lvS&&G.lvS.size>3000)G.lvS=new Set(L.map(v=>v.id))}
