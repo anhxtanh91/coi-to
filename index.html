@@ -425,6 +425,10 @@ const LV=[
 
 /* ---------- scenery ---------- */
 const SIGNS=['PHỞ BÒ','BÚN CHẢ','CƠM BÌNH DÂN','BÁNH MÌ','CÀ PHÊ','BIA HƠI','SỬA XE','TẠP HOÁ','CẮT TÓC','TRÀ ĐÁ','BÚN ĐẬU','NEM CHUA','VÁ LỐP','THUỐC TÂY','ĐIỆN THOẠI'];
+function wallSign(side,x0,y,h,Hh,t,bg,fg){const dx=side*Hh*KX,dy=-Hh*KY,xr=side<0?x0+BW:x0;ctx.save();ctx.transform(dx/Hh,dy/Hh,0,1,xr,y);
+ const X0=11.4,X1=17.4,fs=4.6;ctx.font=F(fs);const tw=ctx.measureText(t).width,L=Math.min(h-6,tw+8),Yc=h*.5;
+ box(X0,Yc-L/2,X1-X0,L,.8,bg);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X0,Yc-L/2,.7,L);ctx.strokeStyle=shade(bg,-.3);ctx.lineWidth=.4;ctx.strokeRect(X0+.6,Yc-L/2+.6,X1-X0-1.2,L-1.2);
+ ctx.save();ctx.translate((X0+X1)/2,Yc);ctx.rotate(Math.PI/2);if(side<0)ctx.scale(-1,1);ctx.fillStyle=fg;ctx.textAlign='center';const sc=Math.min(1,(L-3)/tw);ctx.scale(sc,1);ctx.fillText(t,0,fs*.36);ctx.restore();ctx.restore()}
 function hangSign(side,y0,t,bg,fg){const Hs=10.5,xE=(side<0?BW:W-BW)+side*Hs*KX,yb=y0-Hs*KY,fs=t.length>9?4.4:5.2;ctx.font=F(fs);const w=ctx.measureText(t).width+6,h=fs+5,x0=side<0?xE+2:xE-2-w,x1=x0+w;
  ell((x0+x1)/2+4,y0+6,w*.45,2,'rgba(20,20,30,.18)');line(xE,yb-h-1.2,side<0?x1+1:x0-1,yb-h-1.2,'#2b2b2b',1);line(xE,yb+2,xE,yb-h-2.4,'#3a3a3a',1.2);
  for(const px of[x0+2,x1-2]){line(px,yb-h-1.2,px,yb-h,'#555',.5)}
@@ -566,7 +570,7 @@ function building(side){const seed=Math.random()*1e9,h=R(40,84),type=pick(['ton'
  ht:0,over(_,y){const rnd=rng(seed);if(alley){laundry(x0+2,x0+BW-2,y+h*.4,rnd);return}
   box3d({xa:x0,xb:x0+BW,ya:y,yb:y+h,H:Hh,s:side,col,fl,seed,front:shopFacade,roof:(x,yy,w,l)=>{const r2=rng(seed+1);if(type==='ton')roofTon(x,yy,w,l,shade(col,-.1),r2);else if(type==='ngoi')roofNgoi(x,yy,w,l,'#b5583a');else{roofFlat(x,yy,w,l,r2);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(x,yy,w,1.5);ctx.fillRect(x,yy,1.5,l);ctx.fillRect(x+w-1.5,yy,1.5,l);if(r2()<.5)laundry(x+3,x+w-3,yy+l*.6,r2);const n=Math.floor(r2()*3);for(let i=0;i<n;i++)acUnit(x+3+r2()*(w-14),yy+5+i*12)}if(r2()<.2)flagVN(x+w*.4,yy+l-16)}});
   if(aw){awning(side<0?BW:W-BW-11,y+4,11,h-8,a1,'#f5f5f5')}
-  if(sign)hangSign(side,y+h*.45,sign,sbg,sbg==='#fbc02d'||sbg==='#fff'?'#b71c1c':'#fff')}}}
+  if(sign)wallSign(side,x0,y,h,Hh,sign,sbg,sbg==='#fbc02d'||sbg==='#fff'?'#b71c1c':'#fff')}}}
 function cityProp(side){const L0=L(),cx=side<0?(BW+L0.roadL)/2+2:(L0.roadR+W-BW)/2-2,k=pick(['tree','tree','tree','umb','umb','stool','park','park','park','pole','lamp','cart','vendor','walk','walk','bin','tire','sign']),seed=Math.random()*1e9;
  if(k==='tree'){const kind=pick(['young','young','sau','bang','pink']),v=RI(0,3);return{h:44,z:1,ht:0,draw:(x,y)=>treePit(cx,y+20,kind,v),over:(x,y)=>treeSpr(cx,y+20,kind,v,true,true)}}
  if(k==='umb'){const c1=pick(['#e53935','#1e88e5','#fbc02d','#2e7d32']);return{h:38,z:1,draw:(x,y)=>stools(cx,y+19,rng(seed)),over:(x,y)=>umbrella(cx+side*-2,y+15,13,c1,'#fafafa')}}
