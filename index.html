@@ -812,7 +812,7 @@ function intersection(){const L1=L(),sw1=Math.max(18,Math.min(L1.roadL-BW,W-BW-L
   box(px-dir*3-2.5,py-24,5,5,1,'#263238');circ(px-dir*3,py-21.5,1.5,on===0?'#ff3d00':'#00e676')}
   {const rl=L0.roadL,rr=L0.roadR,c0=y+40,r0=c0+sw1,r1=r0+RW;
    for(const[px,py]of[[rl-40,r1+9],[rr+40,r0-3]]){const hg=30,tp=py-hg;line(px+4,py+2,px+12,py+10,'rgba(20,20,30,.16)',2.4);post(px,py,hg,3.2,'#4f5d63');sigHead(px,tp-2,0);box(px-3,py-14,6,8,1,'#263238');ctx.fillStyle='#ff3d00';ctx.font=F(5);ctx.textAlign='center';ctx.fillText('27',px,py-8.5)}
-   for(const[tx,ty,v]of[[rl-62,c0+sw1*.25,0],[rr+78,c0+sw1*.25,1],[rl-78,r1+sw1*.25,1],[rr+62,r1+sw1*.25,0]])treeSpr(tx,ty,'bang',v,true,true)}}}}
+   for(const[tx,ty,v]of[[rl-62,c0+sw1*.25-18,0],[rr+78,c0+sw1*.25-18,1],[rl-78,r1+sw1*.25,1],[rr+62,r1+sw1*.25,0]])treeSpr(tx,ty,'bang',v,true,true)}}}}
 
 function paddy(side){const seed=Math.random()*1e9,h=R(60,130),kind=pick(['g','g','g','y','w']),farmer=Math.random()<.35,buff=Math.random()<.38;
  return{h,z:0,draw(_,y){const rnd=rng(seed);const L0=L();const x0=side<0?3:L0.roadR+14,x1=side<0?L0.roadL-14:W-3;
