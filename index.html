@@ -790,7 +790,7 @@ function cityProp(side){const L0=L(),cx=side<0?(BW+L0.roadL)/2+2:(L0.roadR+W-BW)
   const fc=[['#ff9800','#ffb74d'],['#fdd835','#fff176'],['#e91e63','#f06292'],['#7cb342','#aed581'],['#c62828','#ef5350']];for(let i=0;i<4;i++){const bx=cx-6+(i%2)*12,by=y+9+Math.floor(i/2)*12,c=fc[Math.floor(r()*fc.length)];circ(bx,by,5.5,'#8d6e63');circ(bx,by,4.6,'#a1887f');for(let k=0;k<6;k++)circ(bx+(r()-.5)*5,by+(r()-.5)*5,1.8,k%2?c[0]:c[1])}
   person(cx,y+37,pick(SHIRT),'#000',true)}}}
  const fr=[[1,1],[-2,2],[2,-2]];return{h:24,z:1,draw:(x,y)=>{ctx.save();ctx.translate(cx,y+12);ctx.rotate(Math.PI/2);drawGanh({t:0,fr});ctx.restore()}}}
-function intersection(){const L1=L(),sw1=Math.max(18,Math.min(L1.roadL-BW,W-BW-L1.roadR)),RW=L1.roadR-L1.roadL;return{h:84+2*sw1+RW,z:2,draw(_,y){const L0=L(),rl=L0.roadL,rr=L0.roadR,sw=sw1,c0=y+40,c1=c0+2*sw+RW,r0=c0+sw,r1=c1-sw;
+function intersection(){const L1=L(),sw1=Math.max(18,Math.min(L1.roadL-BW,W-BW-L1.roadR)),RW=L1.roadR-L1.roadL;return{ix:1,h:84+2*sw1+RW,z:2,draw(_,y){const L0=L(),rl=L0.roadL,rr=L0.roadR,sw=sw1,c0=y+40,c1=c0+2*sw+RW,r0=c0+sw,r1=c1-sw;
   patFill(TX.asphalt,rl,c0,rr-rl,c1-c0,0);patFill(TX.asphalt,0,r0,W,r1-r0,0);
   for(const[a,b]of[[0,rl],[rr,W]]){patFill(TX.tiles,a,c0,b-a,sw,0);patFill(TX.tiles,a,r1,b-a,sw,0)}
   ctx.fillStyle='#e6e1d8';for(const[a,b]of[[0,rl],[rr,W]]){ctx.fillRect(a,r0-3,b-a,3);ctx.fillRect(a,r1,b-a,3)}
@@ -800,6 +800,7 @@ function intersection(){const L1=L(),sw1=Math.max(18,Math.min(L1.roadL-BW,W-BW-L
   // cross-street lane markings (same layout as the main road, rotated)
   const n=L0.lanes.length,cy=(r0+r1)/2;for(const[a,b]of[[0,rl-42],[rr+42,W]]){ctx.fillStyle='#f2c230';ctx.fillRect(a,cy-2.6,b-a,1.8);ctx.fillRect(a,cy+.8,b-a,1.8);
    ctx.fillStyle='rgba(255,255,255,.85)';for(let k=1;k<n;k++){if(k*2===n)continue;const ly=r0+(r1-r0)*k/n;for(let x=a+4;x<b-10;x+=26)ctx.fillRect(x,ly-1,14,2)}}
+  patFill(TX.asphalt,rl+5,y,rr-rl-10,40,0);patFill(TX.asphalt,rl+5,c1,rr-rl-10,44,0);
   ctx.fillStyle='rgba(255,255,255,.92)';
   for(let x=rl+5;x<rr-5;x+=11){ctx.fillRect(x,y+6,6,28);ctx.fillRect(x,c1+6,6,28)}
   for(const[a,b]of[[rl-34,rl-8],[rr+8,rr+34]])for(let yy=r0+4;yy<r1-6;yy+=11)ctx.fillRect(a,yy,b-a,6);
