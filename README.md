@@ -15,7 +15,7 @@ Mở `index.html` bằng trình duyệt (máy tính hoặc điện thoại).
 5. Đèo ven biển
 6. Đại lộ Võ Văn Kiệt
 
-Mỗi màn xuất phát từ trạm xăng và kết thúc khi vào trạm xăng tiếp theo. Chỉ có 1 mạng.
+Mỗi chặng xuất phát và kết thúc tại trạm xăng nối liền thành 1 hành trình. Có 3 mạng, đổ xăng xong hồi 1 mạng (tối đa 3).
 
 ## Điều khiển
 
