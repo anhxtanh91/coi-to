@@ -12,10 +12,10 @@ Game lái xe máy né xe trên đường phố Việt Nam, viết bằng HTML5 C
 - `sprites/*.webp`: thư mục sprite do người dùng cung cấp (xe, người đi bộ, thú, cây đường phố...).
 - `intro.mp4`, `outro.mp4`: video mở đầu và kết thúc hành trình.
 - `music.mp3`: nhạc nền của người dùng.
-- `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: cấu hình & icon PWA/iPad.
+- `manifest.json`, `sw.js`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: cấu hình, Service Worker offline & icon PWA/iPad.
 - `README.md`: mô tả dự án.
 
-Khi cập nhật/phát hành game, nhớ giữ đồng bộ đầy đủ `index.html`, `sprites/`, `intro.mp4`, `outro.mp4`, `music.mp3`, `manifest.json` và các file icon.
+Khi cập nhật/phát hành game, nhớ giữ đồng bộ đầy đủ `index.html`, `sprites/`, `intro.mp4`, `outro.mp4`, `music.mp3`, `manifest.json`, `sw.js` và các file icon.
 
 ## Gameplay & chế độ Hành trình (1 map, 6 chặng)
 - Game là **1 bản đồ duy nhất** (chế độ Hành trình nối liền 6 chặng theo thứ tự cố định):
